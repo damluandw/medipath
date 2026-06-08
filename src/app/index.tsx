@@ -1,5 +1,5 @@
 import React from 'react';
-import { View, Text, StyleSheet, TouchableOpacity, SafeAreaView, Dimensions } from 'react-native';
+import { View, Text, StyleSheet, TouchableOpacity, SafeAreaView, Dimensions, Image } from 'react-native';
 import { useRouter } from 'expo-router';
 import { FontAwesome5, MaterialCommunityIcons, FontAwesome } from '@expo/vector-icons';
 import Svg, { Path } from 'react-native-svg';
@@ -36,39 +36,11 @@ export default function LoginScreen() {
 
       {/* Mascot Background */}
       <View style={styles.mascotContainer} pointerEvents="none">
-        <View style={styles.mascot}>
-          {/* Ears */}
-          <View style={[styles.ear, styles.leftEar]} />
-          <View style={[styles.ear, styles.rightEar]} />
-
-          {/* Head/Body */}
-          <View style={styles.body}>
-            {/* Eyes */}
-            <View style={styles.eyesContainer}>
-              <View style={styles.eye}>
-                <FontAwesome name="star" size={40} color="#e5f1ec" />
-              </View>
-              <View style={styles.eye}>
-                <FontAwesome name="star" size={40} color="#e5f1ec" />
-              </View>
-            </View>
-
-            {/* Nose */}
-            <View style={styles.nose} />
-
-            {/* Cheeks */}
-            <View style={[styles.cheek, styles.leftCheek]} />
-            <View style={[styles.cheek, styles.rightCheek]} />
-
-            {/* Belly */}
-            <View style={styles.belly} />
-
-            {/* Arm lines */}
-            <View style={[styles.armLine, styles.leftArmLine]} />
-            <View style={[styles.armLine, styles.rightArmLine]} />
-            <View style={styles.legLine} />
-          </View>
-        </View>
+        <Image 
+          source={require('@/assets/images/mascot.png')} 
+          style={styles.mascotImage}
+          resizeMode="contain"
+        />
       </View>
 
       {/* Buttons Overlay */}
@@ -149,112 +121,14 @@ const styles = StyleSheet.create({
   },
   mascotContainer: {
     position: 'absolute',
-    bottom: -50,
+    bottom: 0,
     width: '100%',
     alignItems: 'center',
     zIndex: 1,
   },
-  mascot: {
-    width: width * 1.1,
+  mascotImage: {
+    width: width * 1.3,
     height: height * 0.85,
-    alignItems: 'center',
-  },
-  ear: {
-    position: 'absolute',
-    top: 50,
-    width: 160,
-    height: 220,
-    backgroundColor: '#8b7eb0', // Muted purple
-    borderRadius: 80,
-    borderBottomLeftRadius: 0,
-    borderBottomRightRadius: 0,
-  },
-  leftEar: {
-    left: width * 0.1,
-    transform: [{ rotate: '-15deg' }],
-  },
-  rightEar: {
-    right: width * 0.1,
-    transform: [{ rotate: '15deg' }],
-  },
-  body: {
-    position: 'absolute',
-    top: 140,
-    width: width * 1.05,
-    height: height * 0.75,
-    backgroundColor: '#95b0ab', // Muted teal/green
-    borderTopLeftRadius: 200,
-    borderTopRightRadius: 200,
-    alignItems: 'center',
-    overflow: 'hidden',
-  },
-  eyesContainer: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    width: 200,
-    marginTop: 80,
-  },
-  eye: {
-    width: 90,
-    height: 90,
-    backgroundColor: '#382a3c', // Dark purple/black
-    borderRadius: 45,
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-  nose: {
-    width: 40,
-    height: 20,
-    backgroundColor: '#382a3c',
-    borderRadius: 10,
-    marginTop: 10,
-  },
-  cheek: {
-    position: 'absolute',
-    width: 60,
-    height: 35,
-    backgroundColor: '#a184b9',
-    borderRadius: 20,
-    top: 170,
-  },
-  leftCheek: {
-    left: 40,
-    transform: [{ rotate: '-10deg' }],
-  },
-  rightCheek: {
-    right: 40,
-    transform: [{ rotate: '10deg' }],
-  },
-  belly: {
-    width: 240,
-    height: 400,
-    backgroundColor: '#d6e5ef',
-    borderTopLeftRadius: 120,
-    borderTopRightRadius: 120,
-    position: 'absolute',
-    bottom: -100,
-  },
-  armLine: {
-    position: 'absolute',
-    width: 4,
-    height: 350,
-    backgroundColor: '#85a09b',
-    top: 250,
-  },
-  leftArmLine: {
-    left: 40,
-    transform: [{ rotate: '-5deg' }],
-  },
-  rightArmLine: {
-    right: 40,
-    transform: [{ rotate: '5deg' }],
-  },
-  legLine: {
-    position: 'absolute',
-    width: 4,
-    height: 60,
-    backgroundColor: '#85a09b',
-    bottom: 0,
   },
   buttonsContainer: {
     flex: 1,
